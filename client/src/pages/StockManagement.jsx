@@ -19,13 +19,29 @@ function StockManagement() {
         params: { limit: 1000 },
       });
       setProducts(response.data.products || []);
-    } catch (err) {
+    } catch {
       setError("Unable to load products.");
     }
   };
 
   useEffect(() => {
-    fetchProducts();
+    let active = true;
+
+    const loadProducts = async () => {
+      try {
+        const response = await API.get("/products", {
+          params: { limit: 1000 },
+        });
+        if (active) setProducts(response.data.products || []);
+      } catch {
+        if (active) setError("Unable to load products.");
+      }
+    };
+
+    loadProducts();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleSubmit = async (e) => {

@@ -27,7 +27,7 @@ function AddProduct() {
       try {
         const response = await API.get("/categories");
         setCategories(response.data.data || []);
-      } catch (err) {
+      } catch {
         setError("Unable to load categories.");
       }
     };

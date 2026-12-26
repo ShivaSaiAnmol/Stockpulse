@@ -1,6 +1,6 @@
 
 import "./Topbar.css";
-import { useTheme } from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 
 function Topbar() {
   const { theme, toggleTheme } = useTheme();

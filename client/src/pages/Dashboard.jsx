@@ -29,9 +29,6 @@ function Dashboard() {
 
   const fetchDashboard = async () => {
     try {
-      setLoading(true);
-      setError("");
-
       const response = await API.get("/dashboard/overview");
 
       setDashboard(response.data.data);
@@ -46,8 +43,38 @@ function Dashboard() {
   };
 
   useEffect(() => {
-    fetchDashboard();
+    let active = true;
+
+    const loadDashboard = async () => {
+      try {
+        const response = await API.get("/dashboard/overview");
+        if (active) {
+          setDashboard(response.data.data);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err.response?.data?.message ||
+            "Unable to load dashboard data."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadDashboard();
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const handleRefresh = () => {
+    setLoading(true);
+    setError("");
+    fetchDashboard();
+  };
 
   const stats = dashboard?.stats;
 
@@ -90,7 +117,7 @@ function Dashboard() {
     return (
       <div className="dashboard-error">
         <p>{error}</p>
-        <button onClick={fetchDashboard}>
+        <button onClick={handleRefresh}>
           <RefreshCw size={16} />
           Retry
         </button>
@@ -110,7 +137,7 @@ function Dashboard() {
 
         <button
           className="dashboard-refresh"
-          onClick={fetchDashboard}
+          onClick={handleRefresh}
         >
           <RefreshCw size={16} />
           Refresh
