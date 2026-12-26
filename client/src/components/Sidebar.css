@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Bungee&family=Outfit:wght@100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Special+Elite&display=swap');
+
+#side.sidebar {
+  width: var(--sidebar-width, 250px);
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f6f4ff 0%, #eef4ff 100%);
+  border-right: 1px solid #dfd9f7;
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-brand {
+  text-align: center;
+  font-size: 35px;
+  font-weight: 700;
+  color: #4c1d95;
+  padding: 4px;
+  background-color: transparent;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sidebar-link {
+  font-family: "Outfit", sans-serif;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #1d2a3b;
+  font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link i,
+.sidebar-link svg {
+  flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+  background: #e0e7ff;
+  color: #164de5;
+}
+
+.sidebar-link.active {
+  background: #ede9fe;
+  color: #4913a0;
+  font-weight: 600;
+}
+
+.sidebar p {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-size: small;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sidebar p i {
+  margin-right: 3px;
+}
+
+.bbh-bogle-regular {
+  font-family: "BBH Bogle", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.roboto-mono {
+  font-family: "Roboto Mono", monospace;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.logout-link {
+  margin-top: auto;
+  font-family: "Outfit", sans-serif;
+}
+
+.logout-btn {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: "Outfit", sans-serif;
+  cursor: pointer;
+}
+.logout-btn {
+  margin-top: auto;
+  color: #dc2626;
+}
+
+.logout-btn:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+}

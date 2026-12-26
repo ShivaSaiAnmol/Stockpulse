@@ -1,0 +1,93 @@
+
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Bungee&family=Outfit:wght@100..900&family=Roboto+Mono:wght@100..700&display=swap');
+
+:root {
+  font-family: 'Outfit', sans-serif;
+
+  --bg: #F7F8FD;
+  --surface: #FFFFFF;
+  --text: #252642;
+  --muted: #85869D;
+  --border: #ECECF5;
+
+  --primary: #8975E8;
+  --primary-light: #EEE9FF;
+
+  --blue: #DDEBFF;
+  --green: #DDF5EB;
+  --peach: #FFE9DF;
+  --yellow: #FFF2D6;
+
+  --sidebar-width: 250px;
+}
+
+[data-theme="dark"] {
+  --bg: #171827;
+  --surface: #222438;
+  --text: #F3F1FF;
+  --muted: #A4A4BD;
+  --border: #34364D;
+
+  --primary: #A99AFF;
+  --primary-light: #393252;
+
+  --blue: #293A53;
+  --green: #254339;
+  --peach: #4B3535;
+  --yellow: #49402D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  transition: background 0.25s, color 0.25s;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Dashboard layout */
+
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-content {
+  padding: 28px;
+  flex: 1;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  min-height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}

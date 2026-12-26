@@ -1,0 +1,200 @@
+
+.transactions-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.transactions-heading h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.transactions-heading p,
+.transaction-description {
+  color: #888;
+  font-size: 14px;
+}
+
+.transaction-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.transaction-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: 1px solid #e5e5e5;
+  background: white;
+  color: #555;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.transaction-tabs button.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: white;
+}
+
+.transaction-panel {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.transaction-panel h3 {
+  margin: 0 0 10px;
+}
+
+.transaction-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.transaction-panel label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.transaction-panel input,
+.transaction-panel select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.transaction-panel input:focus,
+.transaction-panel select:focus {
+  border-color: #6366f1;
+}
+
+.transaction-panel form button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  cursor: pointer;
+}
+
+.transaction-panel form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.transaction-error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.transaction-empty {
+  padding: 25px 0;
+  color: #888;
+  text-align: center;
+}
+
+.transaction-table-wrapper {
+  overflow-x: auto;
+  margin-top: 18px;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.transaction-table th {
+  color: #777;
+  background: #fafafa;
+}
+
+@media (max-width: 600px) {
+  .transaction-panel {
+    padding: 16px;
+  }
+
+  .transaction-tabs button {
+    flex: 1;
+    justify-content: center;
+    padding: 10px;
+  }
+}
+
+.transaction-refresh,
+.transaction-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.transaction-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.transaction-retry {
+  align-self: flex-start;
+  color: #6366f1;
+}
+
+.transaction-success {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.transaction-error {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.stock-type-in {
+  color: #15803d;
+  background: #dcfce7;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.stock-type-out {
+  color: #dc2626;
+  background: #fee2e2;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-weight: 600;
+}

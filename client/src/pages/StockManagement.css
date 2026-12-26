@@ -1,0 +1,78 @@
+
+.stock-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stock-heading h1 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.stock-heading p {
+  color: #888;
+  font-size: 14px;
+}
+
+.stock-panel {
+  max-width: 650px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+}
+
+.stock-panel h3 {
+  margin: 0 0 20px;
+}
+
+.stock-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stock-panel label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stock-panel input,
+.stock-panel select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+}
+
+.stock-panel input:focus,
+.stock-panel select:focus {
+  border-color: #6366f1;
+}
+
+.stock-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 13px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.stock-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.stock-error {
+  color: #dc2626;
+  font-size: 14px;
+}
