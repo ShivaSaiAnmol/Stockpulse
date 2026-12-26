@@ -26,8 +26,8 @@ function InventoryTransactions() {
   });
 
   const [loading, setLoading] = useState(false);
-  const [productsLoading, setProductsLoading] = useState(false);
-  const [historyLoading, setHistoryLoading] = useState(false);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [historyLoading, setHistoryLoading] = useState(true);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -86,8 +86,53 @@ function InventoryTransactions() {
 
   // INITIAL LOAD
   useEffect(() => {
-    fetchProducts();
-    fetchHistory();
+    let active = true;
+
+    const loadProducts = async () => {
+      try {
+        const response = await API.get("/products", {
+          params: { page: 1, limit: 100 }
+        });
+        if (active) {
+          const productList = response.data.products || [];
+          setProducts(Array.isArray(productList) ? productList : []);
+        }
+      } catch (err) {
+        console.error("Fetch products error:", err);
+        if (active) {
+          setProducts([]);
+          setError(
+            err.response?.data?.message || "Unable to load products."
+          );
+        }
+      } finally {
+        if (active) setProductsLoading(false);
+      }
+    };
+
+    const loadHistory = async () => {
+      try {
+        const response = await API.get("/stock/history");
+        if (active) {
+          setTransactions(response.data.movements || []);
+        }
+      } catch (err) {
+        console.error("Fetch history error:", err);
+        if (active) {
+          setError(
+            err.response?.data?.message || "Unable to load stock history."
+          );
+        }
+      } finally {
+        if (active) setHistoryLoading(false);
+      }
+    };
+
+    loadProducts();
+    loadHistory();
+    return () => {
+      active = false;
+    };
   }, []);
 
   // TAB CHANGE

@@ -27,7 +27,30 @@ function Category() {
   };
 
   useEffect(() => {
-    fetchCategories();
+    let active = true;
+
+    const loadCategories = async () => {
+      try {
+        const response = await API.get("/categories");
+        if (active) {
+          setCategories(response.data.data || []);
+          setError("");
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err.response?.data?.message || "Unable to load categories."
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
+
+    loadCategories();
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleAddCategory = async (e) => {
@@ -47,6 +70,7 @@ function Category() {
       });
 
       setName("");
+      setLoading(true);
       await fetchCategories();
       alert("Category added successfully!");
     } catch (err) {
